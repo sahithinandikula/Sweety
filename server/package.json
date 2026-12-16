@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node --env-file=.env src/index.js",
     "dev": "node --env-file=.env --watch src/index.js",
+    "seed": "node --env-file=.env db/seed.js",
     "test": "vitest run"
   },
   "dependencies": {
