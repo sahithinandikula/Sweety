@@ -29,6 +29,14 @@ afterAll(async () => {
 });
 
 describe('authentication', () => {
+  it('blocks cross-site changes in production and restricts embedding', async () => {
+    const production = request(createApp({ db, secret, secureCookies: true }));
+    await production.post(path + '/logout').set('Sec-Fetch-Site', 'cross-site').expect(403);
+    await production.post(path + '/logout').set('Sec-Fetch-Site', 'same-origin')
+      .expect('Content-Security-Policy', /frame-ancestors 'none'/)
+      .expect('X-Content-Type-Options', 'nosniff').expect(204);
+  });
+
   it('registers, persists a hash, restores a session, logs out and logs back in', async () => {
     const browser = request.agent(app);
     const register = await browser.post(path + '/register')

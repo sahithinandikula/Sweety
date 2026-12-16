@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: sweety-journal
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false

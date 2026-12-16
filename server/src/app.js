@@ -7,6 +7,20 @@ import { createAuth } from './auth.js';
 export function createApp(options) {
   const app = express();
   app.disable('x-powered-by');
+  if (options.secureCookies) {
+    app.use((req, res, next) => {
+      res.set({
+        'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'no-referrer',
+        'Strict-Transport-Security': 'max-age=31536000'
+      });
+      if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && req.get('Sec-Fetch-Site') === 'cross-site') {
+        return res.status(403).json({ message: 'Open Sweety directly to continue.' });
+      }
+      next();
+    });
+  }
   app.use(express.json({ limit: '16kb' }));
   app.use(cookieParser());
   const auth = createAuth(options);

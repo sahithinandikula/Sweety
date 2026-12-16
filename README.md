@@ -77,6 +77,8 @@ The backend suite uses Vitest and Supertest with real PostgreSQL. It creates tem
 
 ## Deploy
 
+For a recruiter demo, use fictional data. The [Render Blueprint](render.yaml) selects a free web service, generates a signing secret, and initializes the database at startup. Connect the Sweety repository to Render and supply a dedicated Neon Free project's **direct** PostgreSQL URL as the secret `DATABASE_URL` with `sslmode=verify-full`. The migration uses a session lock, so use the direct endpoint throughout. Keep credentials out of source control. Free web services can take about a minute to wake after inactivity.
+
 Use a Node web service and a dedicated PostgreSQL database. Set `NODE_ENV=production`, `DATABASE_URL` and a fresh `JWT_SECRET` in the host's environment settings. The host can supply `PORT`. Run the following commands from the repository root in the build, pre-deploy and start phases respectively.
 
 ```sh
