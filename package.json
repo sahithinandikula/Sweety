@@ -1,0 +1,9 @@
+{
+  "name": "sweety",
+  "private": true,
+  "scripts": {
+    "build": "npm ci --prefix server --omit=dev && npm ci --prefix client --include=dev && npm run build --prefix client",
+    "migrate": "node server/db/migrate.js",
+    "start": "node server/src/index.js"
+  }
+}
