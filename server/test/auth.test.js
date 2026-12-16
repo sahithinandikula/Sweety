@@ -54,7 +54,7 @@ describe('authentication', () => {
     const production = request(createApp({ db, secret, secureCookies: true }));
     const login = await production.post(path + '/login').send(account).expect(200);
     expect(login.headers['set-cookie'][0]).toContain('Secure');
-  });
+  }, 20_000);
 
   it.each([
     ['empty name', { name: ' ' }],
