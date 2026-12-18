@@ -1,0 +1,36 @@
+.care { padding-bottom:4rem; line-height:1.45 }
+.care p:not(.kicker) { margin:.85rem 0; max-width:68ch }
+.meal { padding:clamp(1.1rem,3vw,2rem); border-radius:26px; background:linear-gradient(118deg,#ffe0bc,#dae6f3 53%,#d6cded) }
+.meal-head,.task,.task label,.care-row { display:flex; gap:.8rem; align-items:center }
+.meal-head,.task { justify-content:space-between }
+.plate { width:clamp(105px,14vw,165px); flex:none; aspect-ratio:1; border:10px solid #fffaf3; border-radius:50%;
+  background:conic-gradient(#a89bcc 0 24.5%,white 24.5% 25.5%,#ffbb83 25.5% 49.5%,white 49.5% 50.5%,#79af94 50.5% 99.5%,white 99.5%);
+  box-shadow:0 12px 20px #40346128,inset 0 5px 10px #40346126; margin-inline:4% }
+.meals,.care-grid,.care-fields { display:grid; gap:1rem; grid-template-columns:repeat(3,minmax(0,1fr)); margin:1rem 0 }
+.meals>div { padding:1rem; background:#ffffff65; border-radius:18px }
+.meals .next { background:var(--ink); color:white }
+.meals h3 { margin:0 0 .4rem; display:flex; align-items:center; gap:.6rem }
+.meals small { font:600 .8rem var(--body); color:#ffcfab }
+.meal>p:last-child { margin-bottom:0; font-size:.92rem }
+.safety,.due,.task.pending { background:#ffe4c9; color:#542e18 }
+.due { padding:1rem; border-radius:15px; margin-top:1rem }
+.care-grid,.care-fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.care-grid { gap:clamp(2rem,5vw,5rem); margin-top:2.4rem }
+.care-row { flex-wrap:wrap; align-items:end; margin:1.25rem 0 }
+.care-row label { flex:auto }
+.task,.nutrient { padding:.85rem 0; border-bottom:1px solid var(--line) }
+.task.pending { padding-inline:.6rem; border-radius:12px }
+.task label { font-size:1rem; cursor:pointer }
+.task input { width:1.2rem; height:1.2rem; accent-color:var(--accent) }
+.nutrient span { font-size:.9rem; text-align:right }
+.nutrient progress { width:100%; height:10px; accent-color:var(--accent) }
+.care-fields label { min-width:0 }
+@media(max-width:800px) {
+  .care-grid,.meals { grid-template-columns:minmax(0,1fr) }
+  .plate { display:none }
+}
+@media(max-width:560px) {
+  .header-inner { flex-wrap:wrap; padding-top:.6rem; gap:.25rem }
+  .header-inner nav { order:3; width:100%; justify-content:space-between; min-height:46px }
+  .care .ends { flex-wrap:wrap; gap:.3rem }
+}

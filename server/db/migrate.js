@@ -18,6 +18,7 @@ try {
   } else {
     console.log('Sweety tables already exist.');
   }
+  await client.query(await readFile(new URL('./002_care.sql', import.meta.url), 'utf8'));
 } finally {
   await client.end();
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom';
 import { api, today } from './data';
 import Journal from './Journal';
+import Care, { DailyCare } from './Care';
 const Reports = React.lazy(() => import('./Reports'));
 
 function Brand() {
@@ -64,11 +65,13 @@ export default function App() {
   }
   return <><a href="#content" className="skip">Skip to content</a>
     <header><div className="header-inner"><Link className="home" to="/"><Brand /></Link>
-      <nav aria-label="Main"><NavLink end to="/">Journal</NavLink><NavLink to="/reports">Reports</NavLink></nav>
+      <nav aria-label="Main"><NavLink end to="/">Journal</NavLink><NavLink to="/care">Daily care</NavLink><NavLink to="/reports">Reports</NavLink></nav>
       <button className="logout" onClick={logout}>Log out</button></div></header>
     <main id="content">{error && <p role="alert">{error}</p>}
-      <Routes><Route path="/" element={<Journal date={date} onDate={setDate} />} />
+      <Routes><Route element={<Care key={user.id} userId={user.id} />}>
+        <Route path="/" element={<Journal date={date} onDate={setDate} />} />
+        <Route path="/care" element={<DailyCare />} />
         <Route path="/reports" element={<React.Suspense fallback={<p role="status">Loading reports…</p>}><Reports date={date} onDate={setDate} /></React.Suspense>} />
-        <Route path="*" element={<Navigate to="/" replace />} /></Routes>
+        <Route path="*" element={<Navigate to="/" replace />} /></Route></Routes>
     </main></>;
 }

@@ -22,6 +22,8 @@ createdb sweety
 createdb sweety_test
 psql -v ON_ERROR_STOP=1 -d sweety -f server/db/001_initial.sql
 psql -v ON_ERROR_STOP=1 -d sweety_test -f server/db/001_initial.sql
+psql -v ON_ERROR_STOP=1 -d sweety -f server/db/002_care.sql
+psql -v ON_ERROR_STOP=1 -d sweety_test -f server/db/002_care.sql
 ```
 
 Copy [server/.env.example](server/.env.example) to `server/.env`. In PowerShell use `Copy-Item server/.env.example server/.env`. On macOS or Linux use `cp server/.env.example server/.env`.
@@ -62,6 +64,17 @@ Open the local URL printed by Vite, usually [localhost:5173](http://localhost:51
 The seed uses Asia/Kolkata dates from the first day of the previous month through today. On a fresh database it leaves today's dinner slot open. Rerunning fills missing sample slots and preserves existing values. It stops if the demo email already has a different password.
 
 Try adding dinner in **Journal**, editing the value, then opening **Reports → Month to date**. Hover, tap or focus the chart and use the arrow keys to inspect each day.
+
+## Daily care
+
+For an existing installation, apply `server/db/002_care.sql` to both databases before starting the updated API. The deployment migration runner applies it automatically.
+
+Open **Daily care** to see today's plan. It uses the last occupied slot in journal order, since readings have no timestamps. The plan always uses the current local day, even if you browse another date in Journal.
+
+- Enter optional fasting and after-meal ceilings agreed with your care team. The examples follow the [CDC plate method](https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html). A reading above your chosen ceiling switches the example menu. No meal suggestion changes a medication dose. The app pauses suggestions for values [under 70](https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html) or [at least 250 mg/dl](https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html). A recorded value may be out of date.
+- Add daily pill, water and balanced meal times in the device timezone. Check off each reminder separately. In-app reminders require an open, signed-in tab. Optional generic browser notifications require permission and an active browser. They can be delayed or missed. Use an independent medication alarm.
+- Set personal water, protein, vitamin C, D and B12 goals. Edit daily totals using food labels or a food diary. These replace previous totals. Clearing an amount removes it. A check-off does not change intake. Reaching a logged goal does not establish nutritional adequacy.
+- Goals and reminders persist. Totals and check-offs start fresh each local day. PostgreSQL retains prior daily logs. The interface only displays today's log.
 
 ## Tests and production build
 

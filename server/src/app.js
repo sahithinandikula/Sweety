@@ -1,4 +1,5 @@
 import express from 'express';
+import { createCare } from './care.js';
 import { createReports } from './reports.js';
 import { createReadings } from './readings.js';
 import cookieParser from 'cookie-parser';
@@ -29,6 +30,7 @@ export function createApp(options) {
     next();
   });
   app.use('/api/auth', auth.router);
+  app.use('/api/care', auth.requireUser, createCare(options));
   app.use('/api/reports', auth.requireUser, createReports(options));
   app.use('/api/readings', auth.requireUser, createReadings(options));
   app.use((error, _req, res, _next) => {

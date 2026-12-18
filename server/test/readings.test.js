@@ -116,3 +116,29 @@ it('paginates in a stable newest-first order and validates pagination', async ()
   await owner.get(path + '?page=2&limit=2').expect(200, { readings: [a], page: 2, limit: 2, hasMore: false });
   for (const query of ['page=0', 'page=1.5', 'limit=0', 'limit=101']) await owner.get(path + '?' + query).expect(400);
 });
+
+const plan = { date: '2026-03-02', revision: 0, goals: { protein: 60, afterMeal: 170 },
+  intake: { protein: 22.5 }, reminders: [{ type: 'Pills', time: '08:00' }], completed: ['Pills@08:00'] };
+
+it('isolates care plans, rejects stale edits and resets only daily fields across midnight', async () => {
+  const route = '/api/care';
+  await request(app).get(route).expect(401);
+  await other.put(route + '?account=' + users[0]).send(plan).expect(401);
+  const saved = { ...plan, revision: 1 };
+  await owner.put(route).send(plan).expect(200, saved);
+  await owner.put(route).send({ ...plan, completed: [] }).expect(409);
+  await owner.get(route).expect(200, saved);
+  await other.get(route).expect(200, { date: plan.date, revision: 0, goals: {}, intake: {}, reminders: [], completed: [] });
+  await owner.get(route).set('X-Timezone', 'UTC').expect(200, {
+    ...saved, date: '2026-03-01', intake: {}, completed: []
+  });
+  await owner.put(route).send({ ...saved, intake: { vitaminB12: 2.4 } }).expect(200);
+  await owner.get(route).set('X-Timezone', 'Invalid').expect(400);
+});
+
+it.each([{ intake: { protein: -1 } }, { intake: { vitaminC: '1' } }, { goals: { water: 0 } },
+  { goals: { fasting: 55 } }, { completed: ['Water@09:00'] }, { date: '2026-02-30' },
+  { reminders: [...plan.reminders, ...plan.reminders] }, { reminders: [{ type: 'Water', time: '24:00' }] }
+])('rejects invalid plan fields %j', async changes => {
+  await owner.put('/api/care').send({ ...plan, ...changes }).expect(400);
+});

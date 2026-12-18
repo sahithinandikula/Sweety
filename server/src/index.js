@@ -12,7 +12,7 @@ if (process.env.NODE_ENV === 'production') {
   const dist = fileURLToPath(new URL('../../client/dist/', import.meta.url));
   app.use('/api', (_req, res) => res.status(404).json({ message: 'Endpoint not found.' }));
   app.use(express.static(dist));
-  app.get(['/', '/login', '/register', '/reports'], (_req, res) => {
+  app.get(['/', '/login', '/register', '/reports', '/care'], (_req, res) => {
     res.sendFile('index.html', { root: dist });
   });
 }
